@@ -1,0 +1,6 @@
+.gradle/
+build/
+app/build/
+*.apk
+gradle-8.7/
+gradle.zip

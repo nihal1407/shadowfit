@@ -1,0 +1,40 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#0a0e1a;color:#e0e7ff}
+.header{background:linear-gradient(135deg,#1e3a8a,#0ea5e9);padding:20px;text-align:center}
+.header h1{margin:0;letter-spacing:3px;font-size:22px}
+.rank{color:#38bdf8;font-weight:700}
+.card{background:#111a2f;margin:12px;border-radius:12px;padding:16px;border:1px solid #1e3a5a}
+.btn{background:#0ea5e9;color:#fff;border:0;padding:12px 20px;border-radius:8px;width:100%;font-weight:700;margin-top:8px}
+.progress{height:10px;background:#1e2a4a;border-radius:10px;overflow:hidden}
+.bar{height:100%;background:linear-gradient(90deg,#38bdf8,#0ea5e9);transition:width .3s}
+.quest{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #1e2a4a}
+.done{opacity:.5;text-decoration:line-through}
+</style></head><body>
+<div class="header"><h1>⚔️ SYSTEM</h1><div id="lvl">Lv.1 <span class="rank">E-Rank Hunter</span></div><div class="progress"><div id="xpbar" class="bar" style="width:0%"></div></div><small id="xptext">0 / 100 XP</small></div>
+<div class="card"><h3>📋 Daily Quests</h3><div id="quests"></div><button class="btn" onclick="resetQuests()">Reset Day (06:00)</button></div>
+<div class="card"><h3>🏋️ Gates (Workouts)</h3><button class="btn" onclick="completeGate(50)">Clear E-Gate (+50 XP)</button><button class="btn" onclick="completeGate(120)">Clear C-Gate (+120 XP)</button><button class="btn" onclick="completeGate(300)">Clear S-Gate (+300 XP)</button></div>
+<div class="card"><small>Shadow Army: <span id="shadows">0</span> | Streak: <span id="streak">0</span> days</small></div>
+<script>
+let s=JSON.parse(localStorage.getItem('solo')||'{"lvl":1,"xp":0,"shadows":0,"streak":0}');
+let quests=[{t:'100 Push-ups',xp:30,done:false},{t:'100 Squats',xp:30,done:false},{t:'5km Run',xp:40,done:false}];
+let saved=JSON.parse(localStorage.getItem('quests')||'null'); if(saved) quests=saved;
+function save(){localStorage.setItem('solo',JSON.stringify(s));localStorage.setItem('quests',JSON.stringify(quests))}
+function rank(l){if(l<5)return 'E-Rank';if(l<10)return 'D-Rank';if(l<20)return 'C-Rank';if(l<35)return 'B-Rank';if(l<50)return 'A-Rank';return 'S-Rank'}
+function render(){
+ document.getElementById('lvl').innerHTML='Lv.'+s.lvl+' <span class="rank">'+rank(s.lvl)+' Hunter</span>';
+ let need=s.lvl*100; document.getElementById('xpbar').style.width=(s.xp/need*100)+'%'; document.getElementById('xptext').innerText=s.xp+' / '+need+' XP';
+ document.getElementById('shadows').innerText=s.shadows; document.getElementById('streak').innerText=s.streak;
+ let q=document.getElementById('quests'); q.innerHTML='';
+ quests.forEach((qq,i)=>{
+   let d=document.createElement('div'); d.className='quest'+(qq.done?' done':'');
+   d.innerHTML='<span>'+qq.t+' +'+qq.xp+'XP</span><button onclick="doQuest('+i+')" style="background:'+(qq.done?'#334155':'#0ea5e9')+';color:#fff;border:0;padding:6px 12px;border-radius:6px">'+(qq.done?'Done':'Complete')+'</button>';
+   q.appendChild(d);
+ })
+}
+function addXP(x){ s.xp+=x; let need=s.lvl*100; while(s.xp>=need){s.xp-=need; s.lvl++; s.shadows++; need=s.lvl*100; alert('LEVEL UP! You are now Lv.'+s.lvl+' '+rank(s.lvl)+'!');} save(); render()}
+function doQuest(i){ if(quests[i].done) return; quests[i].done=true; addXP(quests[i].xp)}
+function completeGate(xp){ addXP(xp)}
+function resetQuests(){ quests.forEach(q=>q.done=false); save(); render()}
+render();
+</script></body></html>
