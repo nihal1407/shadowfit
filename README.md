@@ -1,6 +1,15 @@
-# ShadowFit — Hunter Gym Tracker
+# ShadowFit v2 — Hunter Gym Tracker (Production)
 
-RPG-inspired gym tracker. See branches `v1` and `v2` for versions.
+Jetpack Compose + Room + Navigation
 
-- `v1` — Simple WebView System (Solo Leveling demo)
-- `v2` — Production Compose + Room (Hunter, XP, Rank, Quests)
+## Build
+```
+export ANDROID_SDK_ROOT=$HOME/android-sdk
+./gradlew assembleDebug
+```
+APK: `app/build/outputs/apk/debug/app-debug.apk` (7.5M)
+
+## Branches
+- `main` — empty
+- `v1` — simple WebView
+- `v2` — production
